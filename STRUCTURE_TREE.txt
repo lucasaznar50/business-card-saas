@@ -1,0 +1,177 @@
+business-card-manager/
+│
+├── backend/                          # Node.js + Express + TypeScript API
+│   ├── src/
+│   │   ├── config/                   # Configuration & environment setup
+│   │   │   ├── database.ts           # Prisma client initialization
+│   │   │   ├── env.ts                # Environment variable validation
+│   │   │   └── constants.ts         # App-wide constants
+│   │   │
+│   │   ├── controllers/               # Request handlers (thin layer)
+│   │   │   ├── auth.controller.ts    # Authentication endpoints
+│   │   │   ├── cards.controller.ts   # Business card CRUD endpoints
+│   │   │   └── search.controller.ts  # Search/filter endpoints
+│   │   │
+│   │   ├── routes/                   # Express route definitions
+│   │   │   ├── index.ts              # Route aggregator
+│   │   │   ├── auth.routes.ts        # Auth routes
+│   │   │   ├── cards.routes.ts       # Card routes
+│   │   │   └── search.routes.ts      # Search routes
+│   │   │
+│   │   ├── services/                 # Business logic layer ⭐
+│   │   │   ├── auth.service.ts       # Authentication logic
+│   │   │   ├── cards.service.ts      # Card CRUD operations
+│   │   │   ├── ocr.service.ts        # OCR text extraction (Tesseract.js) 📧
+│   │   │   ├── email.service.ts      # Email sending (Nodemailer) 📧
+│   │   │   ├── search.service.ts     # Search/filter logic 🔍
+│   │   │   └── storage.service.ts    # File storage abstraction
+│   │   │
+│   │   ├── middleware/               # Express middleware
+│   │   │   ├── auth.middleware.ts    # JWT authentication
+│   │   │   ├── error.middleware.ts   # Error handling
+│   │   │   ├── validation.middleware.ts # Request validation
+│   │   │   └── upload.middleware.ts  # File upload handling
+│   │   │
+│   │   ├── models/                   # TypeScript interfaces/types
+│   │   │   ├── user.model.ts         # User type definitions
+│   │   │   ├── card.model.ts         # BusinessCard type definitions
+│   │   │   └── email.model.ts        # EmailLog type definitions
+│   │   │
+│   │   ├── utils/                    # Shared utilities
+│   │   │   ├── errors.ts             # Custom error classes
+│   │   │   ├── validation.ts         # Zod schemas
+│   │   │   ├── logger.ts             # Logging utility
+│   │   │   └── helpers.ts            # Helper functions
+│   │   │
+│   │   └── server.ts                 # Express app entry point
+│   │
+│   ├── prisma/                       # Prisma ORM files
+│   │   ├── schema.prisma             # Database schema
+│   │   └── migrations/               # Database migrations
+│   │
+│   ├── tests/                        # Test files
+│   │   ├── unit/                     # Unit tests
+│   │   │   ├── services/             # Service layer tests
+│   │   │   ├── utils/                 # Utility tests
+│   │   │   └── controllers/          # Controller tests
+│   │   ├── integration/               # Integration tests
+│   │   │   └── api/                  # API endpoint tests
+│   │   └── fixtures/                 # Test data/fixtures
+│   │
+│   ├── uploads/                      # Uploaded images (gitignored)
+│   ├── dist/                         # Compiled JavaScript (gitignored)
+│   │
+│   ├── .env.example                  # Environment variables template
+│   ├── .env                          # Actual env vars (gitignored)
+│   ├── .gitignore                    # Git ignore rules
+│   ├── tsconfig.json                 # TypeScript configuration
+│   ├── package.json                  # Dependencies and scripts
+│   └── README.md                     # Backend-specific README
+│
+├── mobile/                           # React Native + Expo mobile app
+│   ├── src/
+│   │   ├── screens/                  # Screen components (full pages)
+│   │   │   ├── Auth/
+│   │   │   │   ├── LoginScreen.tsx   # Login page
+│   │   │   │   └── RegisterScreen.tsx # Registration page
+│   │   │   ├── Cards/
+│   │   │   │   ├── CardsListScreen.tsx    # List all cards 📋
+│   │   │   │   ├── CardDetailScreen.tsx   # View/edit single card 📄
+│   │   │   │   └── AddCardScreen.tsx      # Add new card (camera/gallery) 📷
+│   │   │   ├── Search/
+│   │   │   │   └── SearchScreen.tsx       # Search/filter interface 🔍
+│   │   │   └── Profile/
+│   │   │       └── ProfileScreen.tsx      # User settings, email config ⚙️
+│   │   │
+│   │   ├── components/               # Reusable UI components
+│   │   │   ├── CardItem.tsx          # Card list item
+│   │   │   ├── CardForm.tsx         # Card input form
+│   │   │   ├── SearchBar.tsx        # Search input component 🔍
+│   │   │   ├── ImageUploader.tsx    # Image picker/camera component 📷
+│   │   │   ├── EmailButton.tsx      # Send email button component 📧
+│   │   │   └── LoadingSpinner.tsx   # Loading indicator
+│   │   │
+│   │   ├── navigation/               # React Navigation setup
+│   │   │   ├── AppNavigator.tsx     # Main navigation structure
+│   │   │   ├── AuthNavigator.tsx    # Auth flow navigation
+│   │   │   └── MainNavigator.tsx    # Main app navigation (tabs/stack)
+│   │   │
+│   │   ├── services/                 # API and external services
+│   │   │   ├── api/
+│   │   │   │   ├── client.ts        # Axios instance with interceptors
+│   │   │   │   ├── cards.api.ts     # Card API methods
+│   │   │   │   ├── auth.api.ts      # Auth API methods
+│   │   │   │   └── search.api.ts    # Search API methods 🔍
+│   │   │   └── storage/
+│   │   │       └── secureStorage.ts # Secure token storage
+│   │   │
+│   │   ├── context/                  # React Context for state management
+│   │   │   ├── AuthContext.tsx       # Authentication state
+│   │   │   ├── CardsContext.tsx      # Cards data state
+│   │   │   └── ThemeContext.tsx      # Theme/UI preferences
+│   │   │
+│   │   ├── hooks/                    # Custom React hooks
+│   │   │   ├── useAuth.ts           # Auth hook (uses AuthContext)
+│   │   │   ├── useCards.ts          # Cards data hook
+│   │   │   ├── useSearch.ts         # Search functionality hook 🔍
+│   │   │   └── useImagePicker.ts    # Image picker hook
+│   │   │
+│   │   ├── types/                    # TypeScript type definitions
+│   │   │   ├── index.ts             # Main types export
+│   │   │   ├── card.types.ts        # BusinessCard types
+│   │   │   ├── user.types.ts        # User types
+│   │   │   └── api.types.ts         # API response types
+│   │   │
+│   │   ├── utils/                    # Utility functions
+│   │   │   ├── formatters.ts        # Date, phone, email formatters
+│   │   │   ├── validators.ts        # Form validation helpers
+│   │   │   └── helpers.ts           # General helpers
+│   │   │
+│   │   └── assets/                   # Static assets
+│   │       ├── images/               # Images, icons
+│   │       ├── fonts/                # Custom fonts (if any)
+│   │       └── icons/               # Icon files
+│   │
+│   ├── App.tsx                       # Root component
+│   ├── app.json                      # Expo configuration
+│   ├── babel.config.js               # Babel configuration
+│   ├── tsconfig.json                 # TypeScript configuration
+│   ├── .env.example                  # Environment variables template
+│   ├── .env                          # Actual env vars (gitignored)
+│   ├── .gitignore                    # Git ignore rules
+│   ├── package.json                  # Dependencies and scripts
+│   └── README.md                     # Mobile-specific README
+│
+├── docs/                             # Project documentation
+│   ├── api/                          # API documentation
+│   │   └── endpoints.md              # API endpoint reference
+│   ├── architecture/                 # Architecture decisions
+│   │   └── decisions.md              # ADR (Architecture Decision Records)
+│   └── deployment/                   # Deployment guides
+│       └── setup.md                  # Deployment instructions
+│
+├── scripts/                          # Build/deployment scripts
+│   ├── setup.sh                     # Initial setup script
+│   ├── build.sh                     # Build script
+│   └── deploy.sh                    # Deployment script
+│
+├── infrastructure/                   # Infrastructure as code (optional)
+│   ├── docker/
+│   │   ├── Dockerfile.backend       # Backend Dockerfile
+│   │   └── Dockerfile.mobile        # Mobile build Dockerfile
+│   └── kubernetes/                   # K8s configs (if needed)
+│       └── backend-deployment.yaml
+│
+├── .gitignore                        # Root git ignore
+├── README.md                         # Main project README
+└── package.json                      # Root package.json (optional, for monorepo)
+
+LEGEND:
+📧 = Email-related functionality
+🔍 = Search/filter functionality
+📷 = Image/camera functionality
+📋 = Card listing functionality
+📄 = Card detail functionality
+⚙️ = Settings/configuration
+⭐ = Core business logic
+

@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String         @id @default(uuid())
+  name         String
+  email        String         @unique
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  cards        BusinessCard[]
+  folders      Folder[]
+  sentEmails   EmailLog[]
+}
+
+model Folder {
+  id          String         @id @default(uuid())
+  userId      String
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  color       String?        // Optional color for UI (hex code)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  cards       BusinessCard[]
+
+  @@index([userId])
+  @@index([name])
+}
+
+model BusinessCard {
+  id          String     @id @default(uuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId    String?    // Optional folder assignment
+  folder      Folder?    @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  imageUrl    String
+  contactName String?
+  company     String?
+  jobTitle    String?
+  email       String?
+  phone       String?
+  website     String?
+  note        String?
+  tags        String     @default("[]") // JSON array stored as string in SQLite
+  latitude    Float?
+  longitude   Float?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  emailLogs  EmailLog[]
+
+  @@index([userId])
+  @@index([folderId])
+  @@index([contactName])
+  @@index([company])
+  @@index([createdAt])
+}
+
+model EmailLog {
+  id            String        @id @default(uuid())
+  cardId        String
+  card          BusinessCard  @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  senderUserId  String
+  sender        User          @relation(fields: [senderUserId], references: [id], onDelete: Cascade)
+  recipientEmail String
+  status        String        // 'sent', 'failed'
+  errorMessage  String?
+  sentAt        DateTime      @default(now())
+
+  @@index([cardId])
+  @@index([senderUserId])
+  @@index([sentAt])
+}
+
